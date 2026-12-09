@@ -37,12 +37,14 @@ sudo python3 olcum/calistir.py --takim sigma-aero-salih
 - **Başarım metriği ve gerekçesi:** Ana metrik olarak **PSNR (dB)** ve ek metrik olarak **SSIM** kullanılmıştır. Görüntü iyileştirme görevinde PSNR piksel düzeyindeki aydınlatma doğruluğunu, SSIM ise yapısal netlik ve doku korunumunu nesnel biçimde ölçer.
 - **Eğitim verisi:** LOL (Low-Light) Dataset `our485` bölümü (485 adet eşleşmiş karanlık/normal ışık görüntüsü, 400×600, çoğunlukla iç mekân doğal düşük ışık çekimleri). Kaynak: [Kaggle - soumikrakshit/lol-dataset](https://www.kaggle.com/datasets/soumikrakshit/lol-dataset) (Orijinal çalışma: Wei et al., BMVC 2018).
 - **Test verisi:** `test-seti/` klasöründe LOL Dataset'in resmi `eval15` bölümü (`low/` ve `high/` alt klasörlerinde 15 adet eşleşmiş görüntü çifti) yer almaktadır. Eğitimde kullanılan 485 görüntüden tamamen ayrıktır.
-- **Eğitim süreci:** Google Colab T4 GPU üzerinde PyTorch ile 80 epoch, batch boyutu 8, Adam optimizer (lr=1e-3, CosineAnnealingLR), L1 + Total Variation (TV) hibrit kayıp fonksiyonu ile sıfırdan eğitilmiştir. Eğitim betiği `training/` klasörüne eklenecektir.
+- **Eğitim süreci:** Google Colab T4 GPU üzerinde PyTorch ile 80 epoch, batch boyutu 8, Adam optimizer (lr=1e-3, CosineAnnealingLR), L1 + Total Variation (TV) hibrit kayıp fonksiyonu ile sıfırdan eğitilmiştir. Eğitim betiği `training/egit_v1.py` dosyasında yer almaktadır.
 - **Hızlandırıcıya derleme:** Model yalnızca TIDL dostu standart operatörlerden (`Conv`, `ReLU`, `Concat`, `Tanh`, temel aritmetik ve `Clip`) oluşacak şekilde tasarlanmıştır. T3-GEM-01 üzerinde `TIDLExecutionProvider` derleme adımları kart testi tamamlandığında bu bölüme işlenecektir.
 - **Hızlandırıcıda / CPU'da çalışan kısım:** T3-GEM-01 kartı üzerinde TIDL derlemesi ve katman profili çıkarıldıktan sonra kesin dağılım eklenecektir.
 - **Hazır model kullanıldıysa:** Hazır ağırlık kullanılmamıştır; model sıfırdan eğitilmiştir.
 
 ## Sonuçlar
+
+![Örnek Çıktılar](docs/ornek_sonuc.png)
 
 Yerel x86 CPU ortamında (`CPUExecutionProvider`) `test-seti/` (15 görüntü) üzerinde `degerlendir.sh` ile elde edilen ilk doğrulama sonuçları (T3-GEM-01 üzerinde `olcum/calistir.py` ile alınan TIDL ve ARM CPU sonuçları kart erişimi sonrası güncellenecektir):
 
